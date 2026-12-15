@@ -3,16 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chat</title>
+  <title>yaar chat</title>
+
   <style>
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      height: 100vh;
+      min-height: 100vh;
       font: 15px Arial, sans-serif;
       color: #17212b;
       background: #e9edef;
     }
+
     button, input { font: inherit; }
     button { cursor: pointer; }
     .hidden { display: none !important; }
@@ -23,6 +26,7 @@
       place-items: center;
       padding: 20px;
     }
+
     .auth-card {
       width: min(100%, 380px);
       padding: 30px;
@@ -30,9 +34,15 @@
       background: white;
       box-shadow: 0 8px 30px #0002;
     }
+
     h1 { margin: 0 0 8px; }
     .muted { color: #667781; }
-    .auth-card label { display: block; margin-top: 16px; }
+
+    .auth-card label {
+      display: block;
+      margin-top: 16px;
+    }
+
     .auth-card input {
       width: 100%;
       margin-top: 6px;
@@ -40,68 +50,115 @@
       border: 1px solid #ccd3d7;
       border-radius: 7px;
     }
+
     .primary {
+      padding: 12px 16px;
       border: 0;
       border-radius: 7px;
-      padding: 12px 16px;
       color: white;
       background: #00a884;
     }
-    .auth-card .primary { width: 100%; margin-top: 20px; }
-    #authMessage { min-height: 20px; margin: 12px 0 0; color: #c0392b; }
-    .switch { text-align: center; margin-top: 16px; }
-    .switch button { border: 0; color: #008f72; background: none; }
+
+    .auth-card .primary {
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    #authMessage {
+      min-height: 20px;
+      margin: 12px 0 0;
+      color: #c0392b;
+    }
+
+    .switch {
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .switch button {
+      border: 0;
+      color: #008f72;
+      background: none;
+    }
 
     #app {
-      height: 100vh;
-      max-width: 1500px;
-      margin: auto;
       display: grid;
       grid-template-columns: 340px 1fr;
+      width: min(100%, 1500px);
+      height: 100vh;
+      margin: auto;
       background: white;
       box-shadow: 0 0 20px #0001;
     }
-    aside { border-right: 1px solid #e5e9eb; min-width: 0; }
+
+    aside {
+      min-width: 0;
+      border-right: 1px solid #e5e9eb;
+    }
+
     .topbar {
-      height: 64px;
-      padding: 0 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      height: 64px;
+      padding: 0 16px;
       background: #f0f2f5;
     }
+
     .user-name { font-weight: bold; }
+
     .small-button {
       padding: 8px 10px;
       border: 0;
       border-radius: 6px;
       background: #e3e7e9;
     }
-    .new-chat { display: flex; gap: 8px; padding: 12px; }
-    .new-chat input, #messageInput {
-      min-width: 0;
+
+    .new-chat {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+    }
+
+    .new-chat input,
+    #messageInput {
       flex: 1;
+      min-width: 0;
       padding: 11px;
       border: 1px solid #d4dadd;
       border-radius: 8px;
       outline-color: #00a884;
     }
+
     .contact {
       padding: 15px 18px;
       border-top: 1px solid #f0f2f5;
       cursor: pointer;
     }
-    .contact:hover, .contact.active { background: #f0f2f5; }
+
+    .contact:hover,
+    .contact.active {
+      background: #f0f2f5;
+    }
+
     .contact-name { font-weight: bold; }
+
     .contact-preview {
+      overflow: hidden;
       margin-top: 5px;
       color: #667781;
-      overflow: hidden;
       white-space: nowrap;
       text-overflow: ellipsis;
     }
-    main { display: flex; flex-direction: column; min-width: 0; }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
     #chatHeader { border-bottom: 1px solid #e5e9eb; }
+
     #messages {
       flex: 1;
       overflow-y: auto;
@@ -110,56 +167,77 @@
       background-image: radial-gradient(#d8d1c5 0.7px, transparent 0.7px);
       background-size: 18px 18px;
     }
+
     .bubble {
       width: fit-content;
       max-width: min(75%, 540px);
       margin: 8px 0;
       padding: 10px 12px;
       border-radius: 9px;
-      background: white;
       overflow-wrap: anywhere;
+      background: white;
       box-shadow: 0 1px 1px #0001;
     }
-    .bubble.mine { margin-left: auto; background: #d9fdd3; }
-    .time { margin-top: 5px; text-align: right; font-size: 11px; color: #667781; }
+
+    .bubble.mine {
+      margin-left: auto;
+      background: #d9fdd3;
+    }
+
+    .time {
+      margin-top: 5px;
+      color: #667781;
+      font-size: 11px;
+      text-align: right;
+    }
+
     #composer {
       display: flex;
       gap: 10px;
       padding: 12px;
       background: #f0f2f5;
     }
+
     #emptyState {
-      flex: 1;
       display: grid;
+      flex: 1;
       place-items: center;
       padding: 30px;
-      text-align: center;
       color: #667781;
+      text-align: center;
       background: #f8f9fa;
     }
+
     @media (max-width: 650px) {
-      #app { grid-template-columns: 115px 1fr; }
+      #app { grid-template-columns: 125px 1fr; }
       .topbar { padding: 0 8px; }
-      .user-name { max-width: 80px; overflow: hidden; text-overflow: ellipsis; }
-      .new-chat { flex-direction: column; padding: 8px; }
-      .new-chat input { width: 100%; }
+      .user-name {
+        max-width: 75px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .new-chat {
+        flex-direction: column;
+        padding: 8px;
+      }
       .contact { padding: 13px 8px; }
       .contact-preview { display: none; }
       #messages { padding: 12px; }
     }
   </style>
 </head>
+
 <body>
   <section id="auth">
     <form class="auth-card" id="authForm">
-      <h1>Welcome to Chat</h1>
+      <h1>ChatSaathi</h1>
       <p class="muted" id="authHint">Create an account to get started.</p>
 
       <label for="username">Username</label>
       <input id="username" autocomplete="username" minlength="3" maxlength="24" required>
 
       <label for="password">Password</label>
-      <input id="password" type="password" autocomplete="current-password" minlength="6" required>
+      <input id="password" type="password" autocomplete="new-password" minlength="6" required>
 
       <button class="primary" id="authButton">Create account</button>
       <p id="authMessage" role="status"></p>
@@ -177,236 +255,328 @@
         <span class="user-name" id="currentUser"></span>
         <button class="small-button" id="logoutButton">Log out</button>
       </div>
+
       <form class="new-chat" id="newChatForm">
-        <input id="contactInput" placeholder="Username to chat with" maxlength="24" required>
+        <input
+          id="contactInput"
+          placeholder="Friend's username"
+          maxlength="24"
+          required
+        >
         <button class="primary">Add</button>
       </form>
+
       <div id="contacts"></div>
     </aside>
 
     <main>
-      <div id="emptyState">Choose a chat, or add a username to start one.</div>
+      <div id="emptyState">Add a friend's username to start a chat.</div>
       <div class="topbar hidden" id="chatHeader"></div>
       <div id="messages" class="hidden"></div>
+
       <form id="composer" class="hidden">
-        <input id="messageInput" placeholder="Type a message" maxlength="2000" autocomplete="off" required>
+        <input
+          id="messageInput"
+          placeholder="Type a message"
+          maxlength="2000"
+          autocomplete="off"
+          required
+        >
         <button class="primary">Send</button>
       </form>
     </main>
   </section>
 
-<script>
-  // Demo storage: accounts and chats stay in this browser on this device.
-  const STORAGE_KEY = "simple-chat-demo-v1";
-  let db = loadDatabase();
-  let loginMode = false;
-  let activeContact = "";
+  <script>
+    const STORAGE_KEY = "chatsaathi-demo-v2";
+    const SESSION_KEY = "chatsaathi-user";
 
-  const $ = (id) => document.getElementById(id);
-  const authForm = $("authForm");
+    let db = loadDatabase();
+    let loginMode = false;
+    let activeContact = "";
 
-  function loadDatabase() {
-    try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { users: {}, chats: {} };
-    } catch {
+    const $ = (id) => document.getElementById(id);
+
+    function emptyDatabase() {
       return { users: {}, chats: {} };
     }
-  }
 
-  function saveDatabase() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-  }
-
-  function cleanUsername(value) {
-    return value.trim().toLowerCase();
-  }
-
-  async function hashPassword(password, salt) {
-    const bytes = new TextEncoder().encode(salt + password);
-    const digest = await crypto.subtle.digest("SHA-256", bytes);
-    return Array.from(new Uint8Array(digest))
-      .map(byte => byte.toString(16).padStart(2, "0"))
-      .join("");
-  }
-
-  function showAuthMessage(message) {
-    $("authMessage").textContent = message;
-  }
-
-  $("switchMode").addEventListener("click", () => {
-    loginMode = !loginMode;
-    $("authButton").textContent = loginMode ? "Log in" : "Create account";
-    $("authHint").textContent = loginMode
-      ? "Log in to open your chats."
-      : "Create an account to get started.";
-    $("switchText").textContent = loginMode
-      ? "New here?"
-      : "Already have an account?";
-    $("switchMode").textContent = loginMode ? "Create account" : "Log in";
-    $("password").autocomplete = loginMode ? "current-password" : "new-password";
-    showAuthMessage("");
-  });
-
-  authForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    const username = cleanUsername($("username").value);
-    const password = $("password").value;
-
-    if (!/^[a-z0-9_]{3,24}$/.test(username)) {
-      showAuthMessage("Use 3–24 letters, numbers, or underscores for your username.");
-      return;
+    function loadDatabase() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (saved && saved.users && saved.chats) return saved;
+      } catch (error) {
+        console.error("Could not read saved chat data.", error);
+      }
+      return emptyDatabase();
     }
 
-    if (password.length < 6) {
-      showAuthMessage("Password must be at least 6 characters.");
-      return;
+    function saveDatabase() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+        return true;
+      } catch (error) {
+        alert("Data save nahi ho paya. Browser storage full ho sakti hai.");
+        console.error(error);
+        return false;
+      }
     }
 
-    if (loginMode) {
-      const account = db.users[username];
-      if (!account || account.passwordHash !== await hashPassword(password, account.salt)) {
-        showAuthMessage("Username or password is incorrect.");
+    function cleanUsername(value) {
+      return value.trim().toLowerCase();
+    }
+
+    async function hashPassword(password, salt) {
+      const data = new TextEncoder().encode(salt + password);
+      const digest = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(digest))
+        .map(byte => byte.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    function showAuthMessage(message) {
+      $("authMessage").textContent = message;
+    }
+
+    $("switchMode").addEventListener("click", () => {
+      loginMode = !loginMode;
+      $("authButton").textContent = loginMode ? "Log in" : "Create account";
+      $("authHint").textContent = loginMode
+        ? "Log in to open your chats."
+        : "Create an account to get started.";
+      $("switchText").textContent = loginMode
+        ? "New here?"
+        : "Already have an account?";
+      $("switchMode").textContent = loginMode ? "Create account" : "Log in";
+      $("password").autocomplete = loginMode ? "current-password" : "new-password";
+      showAuthMessage("");
+    });
+
+    $("authForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      // Load the latest data so another tab's account is included.
+      db = loadDatabase();
+
+      const username = cleanUsername($("username").value);
+      const password = $("password").value;
+
+      if (!/^[a-z0-9_]{3,24}$/.test(username)) {
+        showAuthMessage("Username mein 3–24 letters, numbers ya underscores use karo.");
         return;
       }
-    } else {
-      if (db.users[username]) {
-        showAuthMessage("That username is already taken. Please choose another.");
+
+      if (password.length < 6) {
+        showAuthMessage("Password kam se kam 6 characters ka hona chahiye.");
         return;
       }
 
-      const salt = crypto.randomUUID();
-      db.users[username] = {
-        salt,
-        passwordHash: await hashPassword(password, salt)
-      };
-      saveDatabase();
+      if (loginMode) {
+        const account = db.users[username];
+
+        if (!account) {
+          showAuthMessage("Username ya password galat hai.");
+          return;
+        }
+
+        const enteredHash = await hashPassword(password, account.salt);
+        if (enteredHash !== account.passwordHash) {
+          showAuthMessage("Username ya password galat hai.");
+          return;
+        }
+      } else {
+        if (db.users[username]) {
+          showAuthMessage("Yeh username pehle se liya gaya hai. Doosra username chuno.");
+          return;
+        }
+
+        const salt = crypto.randomUUID();
+        db.users[username] = {
+          salt,
+          passwordHash: await hashPassword(password, salt)
+        };
+
+        if (!saveDatabase()) return;
+      }
+
+      sessionStorage.setItem(SESSION_KEY, username);
+      $("password").value = "";
+      openApp(username);
+    });
+
+    function openApp(username) {
+      $("auth").classList.add("hidden");
+      $("app").classList.remove("hidden");
+      $("currentUser").textContent = username;
+      renderContacts();
     }
 
-    sessionStorage.setItem("chat-demo-user", username);
-    $("password").value = "";
-    openApp(username);
-  });
+    $("logoutButton").addEventListener("click", () => {
+      sessionStorage.removeItem(SESSION_KEY);
+      activeContact = "";
+      $("app").classList.add("hidden");
+      $("auth").classList.remove("hidden");
+      $("emptyState").classList.remove("hidden");
+      $("chatHeader").classList.add("hidden");
+      $("messages").classList.add("hidden");
+      $("composer").classList.add("hidden");
+    });
 
-  function openApp(username) {
-    $("auth").classList.add("hidden");
-    $("app").classList.remove("hidden");
-    $("currentUser").textContent = username;
-    renderContacts();
-  }
-
-  $("logoutButton").addEventListener("click", () => {
-    sessionStorage.removeItem("chat-demo-user");
-    activeContact = "";
-    $("app").classList.add("hidden");
-    $("auth").classList.remove("hidden");
-  });
-
-  function chatKey(a, b) {
-    return [a, b].sort().join("::");
-  }
-
-  $("newChatForm").addEventListener("submit", (event) => {
-    event.preventDefault();
-    const me = sessionStorage.getItem("chat-demo-user");
-    const other = cleanUsername($("contactInput").value);
-
-    if (!other || other === me) return;
-    if (!db.users[other]) {
-      alert("No account with that username exists in this browser.");
-      return;
+    function chatKey(userA, userB) {
+      return [userA, userB].sort().join("::");
     }
 
-    const key = chatKey(me, other);
-    db.chats[key] ||= { users: [me, other], messages: [] };
-    saveDatabase();
-    $("contactInput").value = "";
-    activeContact = other;
-    renderContacts();
-    renderMessages();
-  });
+    $("newChatForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      db = loadDatabase();
 
-  function myContacts() {
-    const me = sessionStorage.getItem("chat-demo-user");
-    return Object.values(db.chats)
-      .filter(chat => chat.users.includes(me))
-      .map(chat => chat.users.find(user => user !== me))
-      .sort();
-  }
+      const me = sessionStorage.getItem(SESSION_KEY);
+      const other = cleanUsername($("contactInput").value);
 
-  function renderContacts() {
-    const list = $("contacts");
-    list.replaceChildren();
+      if (!me || !other || other === me) {
+        alert("Apna username nahi, kisi friend ka username daalo.");
+        return;
+      }
 
-    for (const contact of myContacts()) {
-      const key = chatKey(sessionStorage.getItem("chat-demo-user"), contact);
-      const chat = db.chats[key];
-      const row = document.createElement("div");
-      row.className = "contact" + (contact === activeContact ? " active" : "");
+      if (!db.users[other]) {
+        alert("Is browser mein yeh username nahi mila. Username check karo.");
+        return;
+      }
 
-      const name = document.createElement("div");
-      name.className = "contact-name";
-      name.textContent = contact;
+      const key = chatKey(me, other);
+      if (!db.chats[key]) {
+        db.chats[key] = { users: [me, other], messages: [] };
+        if (!saveDatabase()) return;
+      }
 
-      const preview = document.createElement("div");
-      preview.className = "contact-preview";
-      preview.textContent = chat.messages.at(-1)?.text || "No messages yet";
+      $("contactInput").value = "";
+      activeContact = other;
+      renderContacts();
+      renderMessages();
+    });
 
-      row.append(name, preview);
-      row.addEventListener("click", () => {
-        activeContact = contact;
-        renderContacts();
+    function myContacts() {
+      const me = sessionStorage.getItem(SESSION_KEY);
+      return Object.values(db.chats)
+        .filter(chat => chat.users.includes(me))
+        .map(chat => chat.users.find(user => user !== me))
+        .filter(Boolean)
+        .sort();
+    }
+
+    function renderContacts() {
+      const list = $("contacts");
+      list.replaceChildren();
+
+      for (const contact of myContacts()) {
+        const key = chatKey(sessionStorage.getItem(SESSION_KEY), contact);
+        const chat = db.chats[key];
+        if (!chat) continue;
+
+        const row = document.createElement("div");
+        row.className = "contact" + (contact === activeContact ? " active" : "");
+
+        const name = document.createElement("div");
+        name.className = "contact-name";
+        name.textContent = contact;
+
+        const preview = document.createElement("div");
+        preview.className = "contact-preview";
+        preview.textContent = chat.messages.at(-1)?.text || "No messages yet";
+
+        row.append(name, preview);
+        row.addEventListener("click", () => {
+          activeContact = contact;
+          renderContacts();
+          renderMessages();
+        });
+
+        list.append(row);
+      }
+    }
+
+    function renderMessages() {
+      if (!activeContact) return;
+
+      const me = sessionStorage.getItem(SESSION_KEY);
+      const chat = db.chats[chatKey(me, activeContact)];
+      if (!chat) return;
+
+      $("emptyState").classList.add("hidden");
+      $("chatHeader").classList.remove("hidden");
+      $("messages").classList.remove("hidden");
+      $("composer").classList.remove("hidden");
+      $("chatHeader").textContent = activeContact;
+
+      const messages = $("messages");
+      messages.replaceChildren();
+
+      for (const message of chat.messages) {
+        const bubble = document.createElement("div");
+        bubble.className = "bubble" + (message.from === me ? " mine" : "");
+        bubble.append(document.createTextNode(message.text));
+
+        const time = document.createElement("div");
+        time.className = "time";
+        time.textContent = new Date(message.time).toLocaleTimeString([], {
+          hour: "numeric",
+          minute: "2-digit"
+        });
+
+        bubble.append(time);
+        messages.append(bubble);
+      }
+
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    $("composer").addEventListener("submit", (event) => {
+      event.preventDefault();
+      db = loadDatabase();
+
+      const text = $("messageInput").value.trim();
+      const me = sessionStorage.getItem(SESSION_KEY);
+      if (!text || !activeContact || !me) return;
+
+      const key = chatKey(me, activeContact);
+      if (!db.chats[key]) return;
+
+      db.chats[key].messages.push({
+        from: me,
+        text,
+        time: Date.now()
+      });
+
+      if (!saveDatabase()) return;
+
+      $("messageInput").value = "";
+      renderMessages();
+      renderContacts();
+    });
+
+    // Keep this tab updated when another tab changes accounts or chats.
+    window.addEventListener("storage", (event) => {
+      if (event.key !== STORAGE_KEY) return;
+
+      db = loadDatabase();
+
+      const me = sessionStorage.getItem(SESSION_KEY);
+      if (!me || !db.users[me]) return;
+
+      renderContacts();
+
+      if (activeContact && db.chats[chatKey(me, activeContact)]) {
         renderMessages();
-      });
-      list.append(row);
+      }
+    });
+
+    // Restore this tab's signed-in account after a reload.
+    db = loadDatabase();
+    const savedUser = sessionStorage.getItem(SESSION_KEY);
+
+    if (savedUser && db.users[savedUser]) {
+      openApp(savedUser);
     }
-  }
-
-  function renderMessages() {
-    if (!activeContact) return;
-    $("emptyState").classList.add("hidden");
-    $("chatHeader").classList.remove("hidden");
-    $("messages").classList.remove("hidden");
-    $("composer").classList.remove("hidden");
-    $("chatHeader").textContent = activeContact;
-
-    const me = sessionStorage.getItem("chat-demo-user");
-    const chat = db.chats[chatKey(me, activeContact)];
-    const messages = $("messages");
-    messages.replaceChildren();
-
-    for (const message of chat.messages) {
-      const bubble = document.createElement("div");
-      bubble.className = "bubble" + (message.from === me ? " mine" : "");
-      bubble.append(document.createTextNode(message.text));
-
-      const time = document.createElement("div");
-      time.className = "time";
-      time.textContent = new Date(message.time).toLocaleString([], {
-        hour: "numeric", minute: "2-digit"
-      });
-      bubble.append(time);
-      messages.append(bubble);
-    }
-    messages.scrollTop = messages.scrollHeight;
-  }
-
-  $("composer").addEventListener("submit", (event) => {
-    event.preventDefault();
-    const text = $("messageInput").value.trim();
-    if (!text || !activeContact) return;
-
-    const me = sessionStorage.getItem("chat-demo-user");
-    const chat = db.chats[chatKey(me, activeContact)];
-    chat.messages.push({ from: me, text, time: Date.now() });
-    saveDatabase();
-    $("messageInput").value = "";
-    renderMessages();
-    renderContacts();
-  });
-
-  const savedUser = sessionStorage.getItem("chat-demo-user");
-  if (savedUser && db.users[savedUser]) openApp(savedUser);
-</script>
+  </script>
 </body>
 </html>
